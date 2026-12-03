@@ -129,10 +129,69 @@
         <div class="copy">© 2026 ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය.</div>
     </footer>
 
-    <div class="float-btns">
-        <button type="button" id="soundToggle" class="sound-btn" onclick="toggleAudio()">🔇 ශබ්දය අරඹන්න (Play Sound)</button>
-    </div>
+    <button type="button" id="soundToggle" onclick="toggleTempleBell()" style="position: fixed; bottom: 25px; right: 25px; z-index: 99999; background-color: #0A2463; color: #D4AF37; border: 2px solid #D4AF37; padding: 14px 22px; border-radius: 50px; font-size: 15px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.4);">
+        🔇 ශබ්දය අරඹන්න (Play Sound)
+    </button>
 
-    <script src="app.js"></script>
+    <script>
+        var audioCtx = null;
+        var bellInterval = null;
+        var isBellPlaying = false;
+
+        function playBellSound() {
+            try {
+                if (!audioCtx) {
+                    var AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                var now = audioCtx.currentTime;
+                var notes = [523.25, 1046.50, 1567.98];
+                for (var i = 0; i < notes.length; i++) {
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+                    osc.type = i === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(notes[i], now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.25 / (i + 1), now + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.0);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 4.1);
+                }
+            } catch (e) {}
+        }
+
+        function toggleTempleBell() {
+            var btn = document.getElementById('soundToggle');
+            if (isBellPlaying) {
+                clearInterval(bellInterval);
+                isBellPlaying = false;
+                btn.innerHTML = '🔇 ශබ්දය අරඹන්න (Play Sound)';
+                btn.style.backgroundColor = '#0A2463';
+                btn.style.color = '#D4AF37';
+            } else {
+                playBellSound();
+                bellInterval = setInterval(playBellSound, 5000);
+                isBellPlaying = true;
+                btn.innerHTML = '🔊 ශබ්දය වසන්න (Mute)';
+                btn.style.backgroundColor = '#D4AF37';
+                btn.style.color = '#0A2463';
+            }
+        }
+
+        var lang = 'si';
+        function switchLang() {
+            lang = lang === 'si' ? 'en' : 'si';
+            document.getElementById('langBtn').innerText = lang === 'si' ? 'English' : 'සිංහල';
+            var items = document.querySelectorAll('[data-si]');
+            for (var i = 0; i < items.length; i++) {
+                items[i].innerText = items[i].getAttribute('data-' + lang);
+            }
+        }
+    </script>
 </body>
 </html>
