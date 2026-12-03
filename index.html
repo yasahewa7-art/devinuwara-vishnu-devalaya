@@ -10,24 +10,26 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', sans-serif; }
         body { background: var(--bg); color: #1A202C; line-height: 1.7; scroll-behavior: smooth; }
         #welcomeScreen { position: fixed; inset: 0; z-index: 999999; background: linear-gradient(rgba(4, 16, 46, 0.92), rgba(8, 28, 76, 0.95)), url('hero-bg.jpg') center/cover; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 20px; }
-        .enter-btn { background: var(--gold); color: var(--dark); border: none; padding: 14px 34px; font-size: 16px; font-weight: 700; border-radius: 4px; cursor: pointer; margin-top: 25px; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: 0.3s; }
-        .enter-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-gold { background: var(--gold); color: var(--dark); border: none; padding: 13px 28px; font-size: 15px; font-weight: 700; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.35); transition: 0.3s; }
+        .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+        .btn-outline-gold { background: transparent; color: var(--gold); border: 2px solid var(--gold); padding: 11px 26px; font-size: 15px; font-weight: 700; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .btn-outline-gold:hover { background: var(--gold); color: var(--dark); }
         .top-bar { background: var(--dark); color: #CBD5E0; padding: 8px 6%; display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid rgba(197, 155, 39, 0.3); }
         header { background: var(--blue); color: #fff; padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
         .logo { display: flex; align-items: center; gap: 14px; }
         .logo img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; background: #fff; }
         .logo h1 { font-size: 18px; color: var(--gold); font-weight: 700; }
-        .logo p { font-size: 11px; color: #E2E8F0; letter-spacing: 0.5px; }
-        nav ul { list-style: none; display: flex; gap: 22px; }
+        .logo p { font-size: 11px; color: #E2E8F0; }
+        nav ul { list-style: none; display: flex; gap: 20px; }
         nav a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s; }
         nav a:hover { color: var(--gold); }
         .btn-lang { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; }
-        .btn-lang:hover { background: var(--gold); color: var(--dark); }
         .ticker { background: #fff; color: var(--blue); padding: 10px 6%; font-weight: 600; font-size: 14px; display: flex; gap: 15px; align-items: center; border-bottom: 2px solid var(--gold); }
         .badge { background: var(--blue); color: var(--gold); padding: 3px 10px; border-radius: 3px; font-size: 12px; white-space: nowrap; }
-        .hero { background: linear-gradient(rgba(4, 16, 46, 0.65), rgba(8, 28, 76, 0.85)), url('hero-bg.jpg') center/cover no-repeat; color: #fff; text-align: center; padding: 130px 6%; min-height: 480px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hero { background: linear-gradient(rgba(4, 16, 46, 0.65), rgba(8, 28, 76, 0.85)), url('hero-bg.jpg') center/cover no-repeat; color: #fff; text-align: center; padding: 120px 6%; min-height: 480px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .hero h2 { font-size: 36px; color: var(--gold); margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
         .hero p { max-width: 750px; margin: 0 auto 28px; font-size: 16px; color: #F7FAFC; }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
         .container { padding: 60px 6%; max-width: 1180px; margin: 0 auto; }
         .sec-title { text-align: center; margin-bottom: 40px; }
         .sec-title h3 { font-size: 25px; color: var(--blue); border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 6px; font-weight: 700; }
@@ -36,7 +38,6 @@
         .pooja-table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-radius: 6px; overflow: hidden; }
         .pooja-table th { background: var(--blue); color: var(--gold); padding: 14px 18px; text-align: left; font-size: 15px; }
         .pooja-table td { padding: 14px 18px; border-bottom: 1px solid #E2E8F0; font-size: 15px; }
-        .pooja-table tr:nth-child(even) { background: #F8FAFC; }
         .gallery-card { background: #fff; padding: 8px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
         .gallery-card img { width: 100%; height: 230px; object-fit: cover; border-radius: 4px; display: block; }
         footer { background: var(--dark); color: #CBD5E0; padding: 50px 6% 20px; font-size: 14px; border-top: 4px solid var(--gold); }
@@ -50,8 +51,11 @@
     <div id="welcomeScreen">
         <img src="logo.jpg" alt="Logo" style="width:95px; height:95px; border-radius:50%; border:3px solid #C59B27; margin-bottom:18px; background:#fff; object-fit:cover;">
         <h2 style="font-size: 30px; color: #C59B27; margin-bottom: 8px;">ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය</h2>
-        <p style="color: #E2E8F0; font-size: 15px; max-width: 550px;">Historic Devinuwara Sri Vishnu Maha Devalaya - Official Web Portal</p>
-        <button type="button" class="enter-btn" onclick="document.getElementById('welcomeScreen').style.display='none'; startBell();">දේවාලයට පිවිසෙන්න</button>
+        <p style="color: #E2E8F0; font-size: 15px; max-width: 550px; margin-bottom: 24px;">Historic Devinuwara Sri Vishnu Maha Devalaya - Official Web Portal</p>
+        <div class="hero-btns">
+            <button type="button" class="btn-gold" onclick="document.getElementById('welcomeScreen').style.display='none'; startHewisi();">දේවාලයට පිවිසෙන්න</button>
+            <a href="#videos" class="btn-outline-gold" onclick="document.getElementById('welcomeScreen').style.display='none'; startHewisi();">පෙරහැර වීඩියෝ නරඹන්න</a>
+        </div>
     </div>
 
     <div class="top-bar">
@@ -73,7 +77,7 @@
                 <li><a href="#pooja-times" data-si="පූජා වේලාවන්" data-en="Pooja Times">පූජා වේලාවන්</a></li>
                 <li><a href="history.html" data-si="ඉතිහාසය" data-en="History">ඉතිහාසය</a></li>
                 <li><a href="#gallery" data-si="ඡායාරූප" data-en="Gallery">ඡායාරූප</a></li>
-                <li><a href="#announcements" data-si="නිල නිවේදන" data-en="Announcements">නිල නිවේදන</a></li>
+                <li><a href="#videos" data-si="වීඩියෝ" data-en="Videos">වීඩියෝ</a></li>
             </ul>
         </nav>
         <div>
@@ -89,7 +93,10 @@
     <section class="hero" id="home">
         <h2 data-si="ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය" data-en="Historic Devinuwara Sri Vishnu Maha Devalaya">ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය</h2>
         <p data-si="ශ්‍රී ලංකාවේ දකුණු කෙළවරේ පිහිටි, සියවස් ගණනාවක ප්‍රෞඪ ඉතිහාසයකට උරුමකම් කියන පූජනීය උපුල්වන් දෙවිඳුන්ගේ පුණ්‍ය භූමිය වෙත ඔබව සාදරයෙන් පිළිගනිමු." data-en="Welcome to the sacred sanctuary of Lord Upulvan (Sri Vishnu) located at the southernmost tip of Sri Lanka, rich in centuries of heritage.">ශ්‍රී ලංකාවේ දකුණු කෙළවරේ පිහිටි, සියවස් ගණනාවක ප්‍රෞඪ ඉතිහාසයකට උරුමකම් කියන පූජනීය උපුල්වන් දෙවිඳුන්ගේ පුණ්‍ය භූමිය වෙත ඔබව සාදරයෙන් පිළිගනිමු.</p>
-        <a href="#pooja-times" class="enter-btn" style="margin-top:0;" data-si="දෛනික පූජා වේලාවන්" data-en="Daily Pooja Schedule">දෛනික පූජා වේලාවන්</a>
+        <div class="hero-btns">
+            <a href="#pooja-times" class="btn-gold" data-si="දෛනික පූජා වේලාවන්" data-en="Daily Pooja Schedule">දෛනික පූජා වේලාවන්</a>
+            <a href="#videos" class="btn-outline-gold" data-si="පෙරහැර වීඩියෝ නරඹන්න" data-en="Watch Festival Videos">පෙරහැර වීඩියෝ නරඹන්න</a>
+        </div>
     </section>
 
     <section class="container" id="pooja-times">
@@ -159,93 +166,67 @@
         </div>
     </section>
 
-    <section class="container" id="announcements" style="padding-top: 0;">
-        <div class="sec-title"><h3 data-si="නිල නිවේදන සහ යාවත්කාලීන කිරීම්" data-en="Official Announcements & Updates">නිල නිවේදන සහ යාවත්කාලීන කිරීම්</h3></div>
+    <section class="container" id="videos" style="padding-top: 0;">
+        <div class="sec-title"><h3 data-si="ඇසළ පෙරහැර සහ පූජා වීඩියෝ" data-en="Festival & Pooja Videos">ඇසළ පෙරහැර සහ පූජා වීඩියෝ</h3></div>
         <div class="card" style="text-align: center;">
-            <p style="color: #4A5568; font-size: 15px;" data-si="දේවාලයේ නිල පාලක සභාව මගින් නිකුත් කරන නවතම නිවේදන සහ තොරතුරු මෙම කොටසේ ස්වයංක්‍රීයව යාවත්කාලීන වේ." data-en="Official announcements and verified updates issued by the Devalaya administration will be automatically updated here.">දේවාලයේ නිල පාලක සභාව මගින් නිකුත් කරන නවතම නිවේදන සහ තොරතුරු මෙම කොටසේ ස්වයංක්‍රීයව යාවත්කාලීන වේ.</p>
-            <div id="liveDataContainer" style="margin-top: 20px;"></div>
+            <p style="margin-bottom: 18px; color: #4A5568;" data-si="දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලයේ නිල මාධ්‍ය ඒකකය මගින් නිකුත් කරන සජීවී පෙරහැර සහ විශේෂ පූජා වීඩියෝ නරඹන්න." data-en="Watch official Esala Perahera and special pooja videos released by the Media Bureau.">දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලයේ නිල මාධ්‍ය ඒකකය මගින් නිකුත් කරන සජීවී පෙරහැර සහ විශේෂ පූජා වීඩියෝ නරඹන්න.</p>
+            <blockquote class="tiktok-embed" cite="https://tiktok.com" data-unique-id="srivishnumahadewalaya0" data-embed-type="creator" style="max-width: 780px; min-width: 288px; margin: 0 auto;">
+                <section><a target="_blank" href="https://tiktok.com">@srivishnumahadewalaya0 - නිල TikTok පිටුවට පිවිසෙන්න</a></section>
+            </blockquote>
+            <script async src="https://tiktok.com"></script>
         </div>
     </section>
 
     <footer>
         <div class="grid-3">
-            <div>
-                <h4 data-si="ප්‍රධාන කාර්යාලය" data-en="Head Office">ප්‍රධාන කාර්යාලය</h4>
-                <p data-si="ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය, දෙවිනුවර, මාතර." data-en="Historic Devinuwara Sri Vishnu Maha Devalaya, Devinuwara, Matara.">ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය, දෙවිනුවර, මාතර.</p>
-            </div>
-            <div>
-                <h4 data-si="දෛනික පූජා වේලාවන්" data-en="Daily Pooja Times">දෛනික පූජා වේලාවන්</h4>
-                <p data-si="උදෑසන පූජාව: පෙ.ව. 06.30" data-en="Morning Pooja: 06.30 AM">උදෑසන පූජාව: පෙ.ව. 06.30</p>
-                <p data-si="දහවල් පූජාව: පෙ.ව. 10.30" data-en="Noon Pooja: 10.30 AM">දහවල් පූජාව: පෙ.ව. 10.30</p>
-                <p data-si="සවස පූජාව: ප.ව. 06.30" data-en="Evening Pooja: 06.30 PM">සවස පූජාව: ප.ව. 06.30</p>
-            </div>
-            <div>
-                <h4 data-si="නිල වෙබ් අඩවිය" data-en="Official Portal">නිල වෙබ් අඩවිය</h4>
-                <p>devinuwaravishnudevalaya.nuvialabs.net</p>
-                <p>Developed by NUVIA Labs</p>
-            </div>
+            <div><h4 data-si="ප්‍රධාන කාර්යාලය" data-en="Head Office">ප්‍රධාන කාර්යාලය</h4><p data-si="ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය, දෙවිනුවර, මාතර." data-en="Historic Devinuwara Sri Vishnu Maha Devalaya, Devinuwara, Matara.">ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය, දෙවිනුවර, මාතර.</p></div>
+            <div><h4 data-si="දෛනික පූජා වේලාවන්" data-en="Daily Pooja Times">දෛනික පූජා වේලාවන්</h4><p>පෙ.ව. 06.30 | පෙ.ව. 10.30 | ප.ව. 06.30</p></div>
+            <div><h4 data-si="නිල වෙබ් අඩවිය" data-en="Official Portal">නිල වෙබ් අඩවිය</h4><p>devinuwaravishnudevalaya.nuvialabs.net</p><p>Developed by NUVIA Labs</p></div>
         </div>
         <div class="copy">© 2026 ඓතිහාසික දෙවිනුවර ශ්‍රී විෂ්ණු මහා දේවාලය. සියලුම හිමිකම් ඇවිරිණි.</div>
     </footer>
 
-    <button type="button" id="soundToggle" class="sound-btn" onclick="toggleBell()">ශබ්දය වසන්න (Mute)</button>
+    <button type="button" id="soundToggle" class="sound-btn" onclick="toggleHewisi()">හේවිසි නාදය වසන්න (Mute)</button>
 
     <script>
-        var audioCtx = null;
-        var bellTimer = null;
-        var soundActive = false;
-
-        function ringBell() {
+        var audioCtx = null, hewisiTimer = null, soundActive = false, beatStep = 0;
+        function playDrumBeat() {
             try {
-                if (!audioCtx) {
-                    var AudioContext = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContext();
-                }
-                if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
                 var now = audioCtx.currentTime;
-                var freqs = [523.25, 1046.50, 1567.98];
-                for (var i = 0; i < freqs.length; i++) {
-                    var osc = audioCtx.createOscillator();
-                    var gain = audioCtx.createGain();
-                    osc.type = i === 0 ? 'sine' : 'triangle';
-                    osc.frequency.setValueAtTime(freqs[i], now);
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.exponentialRampToValueAtTime(0.25 / (i + 1), now + 0.05);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.0);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + 4.1);
+                var pattern = [
+                    { freq: 110, end: 55, dur: 0.35, vol: 0.6 }, { freq: 0, end: 0, dur: 0.1, vol: 0 },
+                    { freq: 290, end: 180, dur: 0.15, vol: 0.35 }, { freq: 330, end: 210, dur: 0.15, vol: 0.4 },
+                    { freq: 115, end: 58, dur: 0.35, vol: 0.65 }, { freq: 290, end: 180, dur: 0.12, vol: 0.35 },
+                    { freq: 340, end: 220, dur: 0.12, vol: 0.4 }, { freq: 105, end: 50, dur: 0.4, vol: 0.7 }
+                ];
+                var n = pattern[beatStep % pattern.length]; beatStep++;
+                if (n.freq > 0) {
+                    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(n.freq, now);
+                    osc.frequency.exponentialRampToValueAtTime(n.end, now + n.dur);
+                    gain.gain.setValueAtTime(n.vol, now); gain.gain.exponentialRampToValueAtTime(0.001, now + n.dur);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now); osc.stop(now + n.dur + 0.02);
                 }
             } catch (e) {}
         }
-
-        function startBell() {
-            ringBell();
-            bellTimer = setInterval(ringBell, 5000);
-            soundActive = true;
-            document.getElementById('soundToggle').innerText = 'ශබ්දය වසන්න (Mute)';
+        function startHewisi() {
+            if (soundActive) return;
+            playDrumBeat(); hewisiTimer = setInterval(playDrumBeat, 320); soundActive = true;
+            document.getElementById('soundToggle').innerText = 'හේවිසි නාදය වසන්න (Mute)';
         }
-
-        function toggleBell() {
+        function toggleHewisi() {
             var btn = document.getElementById('soundToggle');
-            if (soundActive) {
-                clearInterval(bellTimer);
-                soundActive = false;
-                btn.innerText = 'ශබ්දය අරඹන්න (Sound On)';
-            } else {
-                startBell();
-            }
+            if (soundActive) { clearInterval(hewisiTimer); soundActive = false; btn.innerText = 'හේවිසි නාදය අරඹන්න (Sound On)'; }
+            else { startHewisi(); }
         }
-
         var lang = 'si';
         function switchLang() {
             lang = lang === 'si' ? 'en' : 'si';
             document.getElementById('langBtn').innerText = lang === 'si' ? 'English' : 'සිංහල';
-            var items = document.querySelectorAll('[data-si]');
-            for (var i = 0; i < items.length; i++) {
-                items[i].innerText = items[i].getAttribute('data-' + lang);
-            }
+            document.querySelectorAll('[data-si]').forEach(function(el) { el.innerText = el.getAttribute('data-' + lang); });
         }
     </script>
 </body>
