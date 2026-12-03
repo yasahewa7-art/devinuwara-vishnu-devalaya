@@ -1,0 +1,44 @@
+:root {
+    --blue: #0A2463;
+    --dark: #06163d;
+    --gold: #D4AF37;
+    --cream: #FAF8F5;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans Sinhala', sans-serif; }
+body { background: var(--cream); color: #222; line-height: 1.6; scroll-behavior: smooth; }
+#welcomeOverlay { position: fixed; inset: 0; background: linear-gradient(135deg, var(--dark), var(--blue)); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 9999; padding: 20px; transition: opacity 0.6s ease; }
+.gold-text { color: var(--gold); }
+.btn-gold { background: var(--gold); color: var(--blue); padding: 12px 26px; border: none; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; transition: 0.3s; }
+.btn-gold:hover { background: #e5c158; transform: translateY(-2px); }
+.top-bar { background: var(--dark); color: #ddd; padding: 8px 5%; display: flex; justify-content: space-between; font-size: 13px; }
+header { background: var(--blue); color: #fff; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.logo h1 { font-size: 18px; color: var(--gold); }
+.logo p { font-size: 11px; color: #ccc; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.3s; }
+nav a:hover { color: var(--gold); }
+.nav-btns { display: flex; gap: 10px; align-items: center; }
+.btn-outline { background: transparent; border: 1px solid var(--gold); color: #fff; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 13px; }
+.ticker { background: var(--gold); color: var(--blue); padding: 8px 5%; font-weight: bold; font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.badge { background: var(--blue); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+.hero { background: linear-gradient(rgba(6,22,61,0.82), rgba(10,36,99,0.88)), url('https://unsplash.com') center/cover; color: #fff; text-align: center; padding: 110px 5%; }
+.hero h2 { font-size: 36px; color: var(--gold); margin-bottom: 15px; }
+.hero p { max-width: 720px; margin: 0 auto 28px; font-size: 16px; color: #eee; }
+.container { padding: 60px 5%; max-width: 1150px; margin: 0 auto; }
+.sec-title { text-align: center; margin-bottom: 40px; }
+.sec-title h3 { font-size: 26px; color: var(--blue); border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 6px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.card { background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid var(--gold); }
+.bar-bg { background: #e2e8f0; border-radius: 20px; height: 24px; margin: 18px 0; overflow: hidden; }
+.bar-fill { background: var(--blue); height: 100%; width: 65%; color: var(--gold); text-align: center; font-size: 12px; font-weight: bold; line-height: 24px; transition: width 1s ease; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+th { background: var(--blue); color: #fff; }
+footer { background: var(--dark); color: #ccc; padding: 50px 5% 20px; font-size: 14px; }
+footer h4 { color: var(--gold); margin-bottom: 14px; }
+.copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; margin-top: 30px; font-size: 13px; }
+.float-btns { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 999; }
+.sound-btn { background: var(--blue); color: var(--gold); border: 2px solid var(--gold); padding: 10px 16px; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.wa-btn { background: #25D366; color: #fff; padding: 10px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } nav ul { display: none; } .hero h2 { font-size: 26px; } }
